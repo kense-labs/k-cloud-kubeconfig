@@ -46,23 +46,23 @@ fn current_context(text: const u8[:], out: Context&) -> i64 {
 
 // ---- k8s.io/apiserver EncryptionConfiguration & Union Authorization ----
 
-let ENC_IDENTITY: i32  = 0;
-let ENC_AESCBC: i32    = 1;
+let ENC_IDENTITY:  i32 = 0;
+let ENC_AESCBC:    i32 = 1;
 let ENC_SECRETBOX: i32 = 2;
 
 let AUTHZ_NO_OPINION: i32 = 0;
-let AUTHZ_ALLOW: i32      = 1;
-let AUTHZ_DENY: i32       = 2;
+let AUTHZ_ALLOW:      i32 = 1;
+let AUTHZ_DENY:       i32 = 2;
 
 struct EncKey {
-    name: u8[..128] = "",
+    name:       u8[..128] = "",
     secret_b64: u8[..128] = "",
 }
 
 struct EncConfig {
-    enabled: bool = true,
-    provider: i32 = 1,
-    keys: EncKey[>..] = [],
+    enabled:  bool        = true,
+    provider: i32         = 1,
+    keys:     EncKey[>..] = [],
 }
 
 fn b64_val(c: u8) -> i32 {
@@ -246,13 +246,13 @@ fn authz_union(decisions: const i32[:]) -> i32 {
 // ---- k8s.io/kubelet KubeletConfiguration ----
 
 struct KubeletConfig {
-    cgroup_driver: u8[..32] = "systemd",
+    cgroup_driver:  u8[..32]  = "systemd",
     cluster_domain: u8[..128] = "cluster.local",
-    cluster_dns: u8[..64] = "10.43.0.10",
-    max_pods: i64 = 110,
-    anonymous_auth: bool = false,
-    authz_mode: u8[..32] = "Webhook",
-    read_only_port: i64 = 0,
+    cluster_dns:    u8[..64]  = "10.43.0.10",
+    max_pods:       i64       = 110,
+    anonymous_auth: bool      = false,
+    authz_mode:     u8[..32]  = "Webhook",
+    read_only_port: i64       = 0,
 }
 
 fn valid_domain(s: const u8[:]) -> bool {
@@ -354,8 +354,8 @@ fn valid_server_url(server: const u8[:]) -> bool {
 
 fn kubeconfig_resolve_list(docs: const u8[:][:], out: Context&) -> i64 {
     if docs.len == 0 || docs.len > 16 { return 1; }
-    var non_empty: i64 = 0;
-    var cur_name: u8[..255] = "";
+    var non_empty: i64       = 0;
+    var cur_name:  u8[..255] = "";
     for i in docs.len {
         let t = docs[i];
         if t.len == 0 { continue; }
@@ -377,8 +377,8 @@ fn kubeconfig_resolve_list(docs: const u8[:][:], out: Context&) -> i64 {
 
     var found_ctx = false;
     var cluster: u8[..255] = "";
-    var ns: u8[..63] = "";
-    var user: u8[..255] = "";
+    var ns:      u8[..63]  = "";
+    var user:    u8[..255] = "";
     for i in docs.len {
         if docs[i].len == 0 { continue; }
         var p = val::Pool { .. };
@@ -426,11 +426,11 @@ fn kubeconfig_resolve_list(docs: const u8[:][:], out: Context&) -> i64 {
     if !valid_server_url(server[..]) { return 5; }
     if ns.len > 0 && !valid_ns(ns[..]) { return 5; }
     out = Context {
-        name: cur_name[..],
+        name:    cur_name[..],
         cluster: cluster[..],
-        ns: if ns.len == 0 { "default" } else { ns[..] },
-        user: user[..],
-        server: server[..],
+        ns:      if ns.len == 0 { "default" } else { ns[..] },
+        user:    user[..],
+        server:  server[..],
     };
     return 0;
 }
@@ -438,11 +438,11 @@ fn kubeconfig_resolve_list(docs: const u8[:][:], out: Context&) -> i64 {
 // ---- sigs.k8s.io/cri-tools crictl.yaml ----
 
 struct CrictlConfig {
-    runtime_endpoint: u8[..256] = "",
-    image_endpoint: u8[..256] = "",
-    timeout: i64 = 10,
-    debug: bool = false,
-    pull_image_on_create: bool = false,
+    runtime_endpoint:     u8[..256] = "",
+    image_endpoint:       u8[..256] = "",
+    timeout:              i64       = 10,
+    debug:                bool      = false,
+    pull_image_on_create: bool      = false,
 }
 
 fn valid_cri_endpoint(ep: const u8[:]) -> bool {
@@ -492,10 +492,10 @@ fn crictl_config_parse(yaml_text: const u8[:], out: CrictlConfig&) -> bool {
         pull = p.vals[pid].bval;
     }
     out = CrictlConfig {
-        runtime_endpoint: rt,
-        image_endpoint: img[..],
-        timeout: timeout,
-        debug: debug,
+        runtime_endpoint:     rt,
+        image_endpoint:       img[..],
+        timeout:              timeout,
+        debug:                debug,
         pull_image_on_create: pull,
     };
     return true;

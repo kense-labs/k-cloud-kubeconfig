@@ -43,7 +43,7 @@ fn main() {
 
     // Table renderer & multi-KUBECONFIG resolution
     var tbl: u8[>..] = [];
-    let hdrs: const u8[:][] = ["NAME", "STATUS"];
+    let hdrs:  const u8[:][] = ["NAME", "STATUS"];
     let cells: const u8[:][] = ["node-1", "Ready", "node-2", "NotReady"];
     assert(cloud_kubeconfig::table_render(hdrs, cells, tbl));
     assert(tbl[..] == "NAME     STATUS\nnode-1   Ready\nnode-2   NotReady\n");

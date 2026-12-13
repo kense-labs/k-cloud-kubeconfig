@@ -65,7 +65,7 @@ fn main() {
         "{\"apiVersion\":\"v1\",\"kind\":\"EncryptionConfiguration\",\"resources\":[{\"resources\":[\"secrets\"],\"providers\":[{\"identity\":{}}]}]}",
         "{\"apiVersion\":\"apiserver.config.k8s.io/v1\",\"kind\":\"Config\",\"resources\":[{\"resources\":[\"secrets\"],\"providers\":[{\"identity\":{}}]}]}",
         "{\"apiVersion\":\"apiserver.config.k8s.io/v1\",\"kind\":\"EncryptionConfiguration\",\"resources\":[{\"resources\":[\"configmaps\"],\"providers\":[{\"identity\":{}}]}]}",
-        "{\"apiVersion\":\"apiserver.config.k8s.io/v1\",\"kind\":\"EncryptionConfiguration\",\"resources\":[{\"resources\":[\"secrets\"],\"providers\":[]}]}"
+        "{\"apiVersion\":\"apiserver.config.k8s.io/v1\",\"kind\":\"EncryptionConfiguration\",\"resources\":[{\"resources\":[\"secrets\"],\"providers\":[]}]}",
     ];
     for i in 16 {
         var parsed = cloud_kubeconfig::EncConfig { enabled: false, provider: 99, keys: [] };
@@ -98,7 +98,7 @@ fn main() {
         [2, 1, 0],
         [0, 3, 1],
         [1, 9, 0],
-        [0, 0, 0]
+        [0, 0, 0],
     ];
     for i in 6 {
         let got = if i == 5 { cloud_kubeconfig::authz_union([]) } else { cloud_kubeconfig::authz_union(edge_decs[i][..]) };
@@ -113,12 +113,12 @@ fn main() {
                 for azi in 2 {
                     for dnsi in 2 {
                         let kcfg = cloud_kubeconfig::KubeletConfig {
-                            cgroup_driver: if di == 0 { "systemd" } else { "bad" },
+                            cgroup_driver:  if di == 0 { "systemd" } else { "bad" },
                             cluster_domain: "cluster.local",
-                            cluster_dns: if dnsi == 0 { "10.43.0.10" } else { "not-an-ip" },
-                            max_pods: if mi == 0 { 110 } else { 0 },
+                            cluster_dns:    if dnsi == 0 { "10.43.0.10" } else { "not-an-ip" },
+                            max_pods:       if mi == 0 { 110 } else { 0 },
                             anonymous_auth: ai == 1,
-                            authz_mode: if azi == 0 { "Webhook" } else { "AlwaysAllow" },
+                            authz_mode:     if azi == 0 { "Webhook" } else { "AlwaysAllow" },
                             read_only_port: 0,
                         };
                         var kdoc: u8[>..] = str("prev");
@@ -142,14 +142,14 @@ fn main() {
                 let r: const u8[:][] = [];
                 ok = cloud_kubeconfig::table_render(h, r, tbl);
             } else if cols == 1 {
-                let h: const u8[:][] = ["A"];
+                let h:  const u8[:][] = ["A"];
                 let r1: const u8[:][] = ["x"];
                 let r2: const u8[:][] = ["x\ny"];
                 ok = if mode == 0 { cloud_kubeconfig::table_render(h, r1, tbl) }
                      else if mode == 1 { cloud_kubeconfig::table_render(h, r2, tbl) }
                      else { cloud_kubeconfig::table_render(h, r2, tbl) };
             } else if cols == 2 {
-                let h: const u8[:][] = ["A", "B"];
+                let h:  const u8[:][] = ["A", "B"];
                 let r0: const u8[:][] = ["1", "2"];
                 let r1: const u8[:][] = ["1"];
                 let r2: const u8[:][] = ["1", "2\r"];
@@ -157,7 +157,7 @@ fn main() {
                      else if mode == 1 { cloud_kubeconfig::table_render(h, r1, tbl) }
                      else { cloud_kubeconfig::table_render(h, r2, tbl) };
             } else {
-                let h: const u8[:][] = ["A", "B", "C"];
+                let h:  const u8[:][] = ["A", "B", "C"];
                 let r0: const u8[:][] = ["1", "2", "3"];
                 let r1: const u8[:][] = ["1", "2"];
                 let r2: const u8[:][] = ["1\n", "2", "3"];
@@ -207,7 +207,7 @@ fn main() {
         "unix:///run/k3s/containerd/containerd.sock",
         "tcp://127.0.0.1:2375",
         "unix:///run/../etc/passwd",
-        ""
+        "",
     ];
     let cri_ts: i64[4] = [10, 0, 301, 60];
     for ei in 4 {
